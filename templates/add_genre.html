@@ -1,0 +1,20 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Добавить жанр</title>
+    <link rel="stylesheet" href="{% static 'genre_form.css' %}">
+</head>
+<body>
+
+<h2>Добавить жанр</h2>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <label>Жанр:</label>
+    <input type="text" name="name">
+
+    <button type="submit">Сохранить</button>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Добавить фильм</title>
+    <link rel="stylesheet" href="{% static 'movie_form.css' %}">
+</head>
+<body>
+
+<h2>Добавить фильм</h2>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <input type="text" name="name" placeholder="Название фильма" required>
+    <textarea name="description" placeholder="Описание"></textarea>
+    <input type="text" name="country" placeholder="Страна">
+    <input type="text" name="directed_by" placeholder="Режиссер" required>
+    <input type="text" name="age_rating" placeholder="Возраст">
+    <input type="number" name="raiting" placeholder="Рейтинг (1-10)" value="5" min="1" max="10">
+
+    <label>Категория:</label>
+    <select name="category">
+        {% for category in categories %}
+            <option value="{{ category.id }}">{{ category.name }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Жанры:</label>
+    <div class="genre-checkboxes">
+        {% for g in genres %}
+            <label class="genre-label">
+                <input type="checkbox" name="genres" value="{{ g.id }}"> {{ g.name }}
+            </label>
+        {% endfor %}
+    </div>
+
+    <label>Картинка:</label>
+    <input type="file" name="image">
+
+    <label>Трейлер:</label>
+    <input type="file" name="trailir_video">
+
+    <button type="submit">Сохранить</button>
+</form>
+
+</body>
+</html>

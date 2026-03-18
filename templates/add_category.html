@@ -1,0 +1,20 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Добавить категорию</title>
+    <link rel="stylesheet" href="{% static 'category_form.css' %}">
+</head>
+<body>
+
+<h2>Добавить категорию</h2>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <label>Категория:</label>
+    <input type="text" name="name">
+
+    <button type="submit">Сохранить</button>
+
+</body>
+</html>
