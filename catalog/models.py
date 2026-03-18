@@ -75,6 +75,10 @@ class Movie(models.Model):
         verbose_name="публичный",
         default=True
     )
+    budget = models.DecimalField(
+        max_digits=12,
+        decimal_places=2
+    )
     class Meta:
         verbose_name = 'Фильм'
         verbose_name_plural = 'Фильмы'
